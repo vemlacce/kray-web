@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101218">
+    <meta name="description" content="Измени размер фотографии по краям или точно в пикселях. Обработка и экспорт JPEG прямо в браузере.">
+    <title>Край — размер фото</title>
+    <link rel="icon" href="./icon.png">
+    <link rel="stylesheet" href="./styles.css">
+    <script defer src="./editor.js"></script>
+</head>
+<body>
+    <header class="toolbar">
+        <div class="brand">
+            <img class="brand-icon" src="./icon.png" alt="" width="34" height="34">
+            <h1>Край</h1>
+        </div>
+        <div class="toolbar-actions">
+            <div class="history" aria-label="История правок">
+                <button class="icon-button" id="undo" type="button" aria-label="Отменить" title="Отменить (Ctrl+Z)" disabled>↶</button>
+                <button class="icon-button" id="redo" type="button" aria-label="Повторить" title="Повторить (Ctrl+Shift+Z)" disabled>↷</button>
+            </div>
+            <button type="button" id="paste" class="button secondary">Вставить фото</button>
+            <button type="button" id="open" class="button primary">Открыть фото</button>
+            <input id="file" type="file" accept="image/*" hidden>
+        </div>
+    </header>
+
+    <main class="editor">
+        <section class="workspace" aria-label="Предпросмотр">
+            <div class="stage-bar">
+                <p class="file-label" id="file-label">Предпросмотр</p>
+                <output id="current-size" class="canvas-size"></output>
+            </div>
+            <div class="stage" id="stage">
+                <div class="empty" id="empty">
+                    <p>Перетащи фото сюда</p>
+                    <button class="button secondary" type="button" id="example">Открыть пример</button>
+                </div>
+                <div class="photo-frame" id="photo-frame" hidden>
+                    <img id="preview" alt="Предпросмотр фотографии" draggable="false">
+                    <button class="handle" type="button" data-x="-1" data-y="-1" aria-label="Верхний левый угол"></button>
+                    <button class="handle" type="button" data-x="0" data-y="-1" aria-label="Верхний край"></button>
+                    <button class="handle" type="button" data-x="1" data-y="-1" aria-label="Верхний правый угол"></button>
+                    <button class="handle" type="button" data-x="1" data-y="0" aria-label="Правый край"></button>
+                    <button class="handle" type="button" data-x="1" data-y="1" aria-label="Нижний правый угол"></button>
+                    <button class="handle" type="button" data-x="0" data-y="1" aria-label="Нижний край"></button>
+                    <button class="handle" type="button" data-x="-1" data-y="1" aria-label="Нижний левый угол"></button>
+                    <button class="handle" type="button" data-x="-1" data-y="0" aria-label="Левый край"></button>
+                </div>
+                <div class="drop-message" id="drop-message" hidden>Отпусти фото, чтобы открыть</div>
+            </div>
+            <p class="stage-help" id="handle-help">Тяни за края фото или используй стрелки на выбранной ручке.</p>
+        </section>
+
+        <aside class="inspector" aria-label="Настройки фотографии">
+            <div class="inspector-content">
+                <section aria-labelledby="size-heading">
+                    <h2 id="size-heading">Точный размер</h2>
+                    <label class="lock">
+                        <span>Сохранять пропорции</span>
+                        <input id="aspect" type="checkbox" checked>
+                        <span class="switch" aria-hidden="true"></span>
+                    </label>
+                    <div class="dimensions">
+                        <label for="width">Ширина
+                            <span class="field"><input id="width" type="text" inputmode="numeric" autocomplete="off" disabled><span aria-hidden="true">px</span></span>
+                        </label>
+                        <label for="height">Высота
+                            <span class="field"><input id="height" type="text" inputmode="numeric" autocomplete="off" disabled><span aria-hidden="true">px</span></span>
+                        </label>
+                    </div>
+                    <p class="size-error" id="size-error" hidden>Введи целые размеры от 1 до 16 384 px. Максимум 50 Мп.</p>
+                    <button class="button suggestion" id="suggestion" type="button" hidden></button>
+                </section>
+
+                <section class="presets" aria-labelledby="presets-heading">
+                    <h2 id="presets-heading">Шаблоны</h2>
+                    <button class="preset" type="button" data-preset="screen" disabled><span>Мой экран</span><span class="preset-size" id="screen-size"></span></button>
+                    <button class="preset" type="button" data-preset="vertical" disabled><span>Вертикально <span class="ratio">9:16</span></span><span class="preset-size">1080 × 1920</span></button>
+                    <button class="preset" type="button" data-preset="square" disabled><span>Квадрат <span class="ratio">1:1</span></span><span class="preset-size">1080 × 1080</span></button>
+                </section>
+            </div>
+            <div class="export">
+                <button class="button primary download" id="download" type="button" disabled>Скачать JPEG <span aria-hidden="true">↓</span></button>
+                <p class="privacy">Фото обрабатывается в браузере.</p>
+            </div>
+        </aside>
+    </main>
+    <p class="notice" id="notice" role="status" hidden></p>
+    <div class="sr-only" id="announcement" aria-live="polite"></div>
+    <noscript>Включи JavaScript, чтобы редактировать фотографии.</noscript>
+</body>
+</html>
